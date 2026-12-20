@@ -1,0 +1,52 @@
+
+name: CI - AgendaTurnos
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo del repositorio
+        uses: actions/checkout@v4
+
+      - name: Validar configuracion Docker Compose
+        run: docker compose -f compose.yaml config --quiet
+
+      - name: Iniciar aplicacion
+        run: docker compose -f compose.yaml up -d
+
+      - name: Esperar disponibilidad del servicio
+        run: |
+          for i in {1..15}; do
+            if curl -fsS http://localhost:8080/health; then
+              echo "Servicio disponible correctamente"
+              exit 0
+            fi
+            echo "Esperando al servidor..."
+            sleep 2
+          done
+          echo "El servicio no respondio"
+          docker compose -f compose.yaml logs
+          exit 1
+
+      - name: Verificar pagina principal
+        run: |
+          curl -fsS http://localhost:8080/ | grep -q "AgendaTurnos"
+          echo "Pagina principal verificada correctamente"
+
+      - name: Revisar estado de los contenedores
+        run: docker compose -f compose.yaml ps
+
+      - name: Mostrar logs del servicio
+        if: always()
+        run: docker compose -f compose.yaml logs
+
+      - name: Detener servicios
+        if: always()
+        run: docker compose -f compose.yaml down
