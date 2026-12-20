@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal académico de información y solicitud de horas médicas">
+    <title>AgendaTurnos | Centro Médico</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1>AgendaTurnos</h1>
+            <p>Centro de Atención Médica</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h2>Bienvenido a AgendaTurnos</h2>
+            <p>
+                Consulta nuestras especialidades y conoce
+                cómo solicitar una hora de atención médica.
+            </p>
+            <a href="#solicitud" class="btn">Solicitar una hora</a>
+        </section>
+
+        <section class="services">
+            <h2>Nuestras especialidades</h2>
+
+            <div class="cards">
+                <article class="card">
+                    <h3>Medicina General</h3>
+                    <p>Atención médica preventiva y controles generales.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Odontología</h3>
+                    <p>Evaluación y cuidado de la salud bucal.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Enfermería</h3>
+                    <p>Controles, procedimientos y orientación.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="appointment" id="solicitud">
+            <h2>Solicitud de hora</h2>
+            <p>Completa el siguiente formulario de demostración.</p>
+
+            <form id="appointment-form">
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" required>
+
+                <label for="correo">Correo electrónico</label>
+                <input type="email" id="correo" required>
+
+                <label for="especialidad">Especialidad</label>
+                <select id="especialidad" required>
+                    <option value="">Selecciona una especialidad</option>
+                    <option>Medicina General</option>
+                    <option>Odontología</option>
+                    <option>Enfermería</option>
+                </select>
+
+                <button type="submit" class="btn">Enviar solicitud</button>
+            </form>
+
+            <p id="mensaje" role="status"></p>
+            <p class="notice">
+                Demostración académica. No se registran ni envían datos reales.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>AgendaTurnos | Proyecto académico DevOps</p>
+    </footer>
+
+    <script>
+        document.getElementById("appointment-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+            document.getElementById("mensaje").textContent =
+                "Solicitud de demostración completada correctamente.";
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>

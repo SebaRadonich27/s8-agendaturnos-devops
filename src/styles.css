@@ -1,0 +1,162 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f1f5f9;
+    color: #263445;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.header {
+    background: linear-gradient(135deg, #126b83, #168b75);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.header h1 {
+    font-size: 36px;
+    margin-bottom: 5px;
+}
+
+.header p {
+    font-size: 16px;
+}
+
+.welcome {
+    background: white;
+    margin: 30px auto;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.welcome h2 {
+    color: #126b83;
+    margin-bottom: 12px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #168b75;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 7px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 18px;
+}
+
+.btn:hover {
+    background-color: #106c5c;
+}
+
+.services,
+.appointment {
+    background: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.services h2,
+.appointment h2 {
+    color: #126b83;
+    margin-bottom: 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: #f4faf9;
+    border: 1px solid #d7eae5;
+    border-left: 4px solid #168b75;
+    padding: 22px;
+    border-radius: 8px;
+}
+
+.card h3 {
+    color: #126b83;
+    margin-bottom: 10px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #168b75;
+}
+
+form .btn {
+    align-self: flex-start;
+}
+
+#mensaje {
+    color: #168b75;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.notice {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.footer {
+    background-color: #126b83;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+@media (max-width: 700px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 25px;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+}
