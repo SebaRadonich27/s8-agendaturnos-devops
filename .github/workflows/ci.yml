@@ -1,5 +1,5 @@
 
-name: CI - AgendaTurnos
+name: CI-CD - AgendaTurnos
 
 on:
   push:
@@ -8,45 +8,92 @@ on:
     branches: [main]
 
 jobs:
-  test:
+
+  build:
+    name: Construir imagen Docker
     runs-on: ubuntu-latest
 
     steps:
-      - name: Descargar codigo del repositorio
+      - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Validar configuracion Docker Compose
-        run: docker compose -f compose.yaml config --quiet
+      - name: Validar Docker Compose
+        run: docker compose config --quiet
 
-      - name: Iniciar aplicacion
-        run: docker compose -f compose.yaml up -d
+      - name: Construir imagen
+        run: docker compose build
 
-      - name: Esperar disponibilidad del servicio
+  test:
+    name: Pruebas de funcionamiento
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Iniciar aplicación
+        run: docker compose up -d --build
+
+      - name: Esperar disponibilidad
         run: |
           for i in {1..15}; do
-            if curl -fsS http://localhost:8080/health; then
-              echo "Servicio disponible correctamente"
+            if curl -fsS http://localhost:8080/health | grep -q healthy; then
+              echo "Servicio disponible"
               exit 0
             fi
-            echo "Esperando al servidor..."
             sleep 2
           done
-          echo "El servicio no respondio"
-          docker compose -f compose.yaml logs
+          echo "El servicio no responde"
           exit 1
 
-      - name: Verificar pagina principal
+      - name: Verificar página principal
         run: |
-          curl -fsS http://localhost:8080/ | grep -q "AgendaTurnos"
-          echo "Pagina principal verificada correctamente"
+          curl -fsS http://localhost:8080/ | grep -q AgendaTurnos
+          echo "Pagina principal correcta"
 
-      - name: Revisar estado de los contenedores
-        run: docker compose -f compose.yaml ps
+      - name: Verificar página secundaria
+        run: |
+          curl -fsS http://localhost:8080/verificacion.html | grep -q "Servicio disponible"
+          echo "Pagina de verificacion correcta"
 
-      - name: Mostrar logs del servicio
+      - name: Verificar 20 solicitudes
+        run: |
+          for i in $(seq 1 20); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/)
+            test "$code" = "200" || exit 1
+          done
+          echo "20 solicitudes exitosas"
+
+      - name: Verificar respuesta 404
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/pagina-inexistente)
+          test "$code" = "404"
+          echo "Error 404 verificado correctamente"
+
+      - name: Revisar contenedor
+        run: docker compose ps
+
+      - name: Mostrar registros
         if: always()
-        run: docker compose -f compose.yaml logs
+        run: docker compose logs || true
 
       - name: Detener servicios
         if: always()
-        run: docker compose -f compose.yaml down
+        run: docker compose down || true
+
+  deploy:
+    name: Despliegue simulado
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Simular despliegue
+        run: |
+          echo "Iniciando despliegue de AgendaTurnos"
+          echo "Validacion y pruebas completadas"
+          echo "Despliegue simulado correctamente"
+          echo "No se publica en servidores externos"
